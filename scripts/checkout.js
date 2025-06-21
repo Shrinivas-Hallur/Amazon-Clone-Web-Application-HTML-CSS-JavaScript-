@@ -1,4 +1,5 @@
-import {removecart,calculateCartQuantity,updateQuantity} from '../data/cart.js';
+import {removecart,calculateCartQuantity,
+    updateQuantity, updateDeliveryOption} from '../data/cart.js';
 import { products } from '../data/products.js';
 import { formatcurrency } from './utils/money.js';
 import { savetostorage } from '../data/cart.js';
@@ -8,6 +9,7 @@ import { deliveryoptions } from '../data/deliveryoptions.js';
 import { cart } from '../data/cart.js';
 import dayjs from 'https://unpkg.com/supersimpledev@8.5.0/dayjs/esm/index.js';
 // const cart=getcart();
+
 
 const today=dayjs();
 const deliverydate=today.add(7,'days');
@@ -38,13 +40,10 @@ cart.forEach((cartItem)=>{
     });
 
     const today=dayjs();
-    const deliverydate=today.add(
-        deliveryoption.deliverydays,
-        'days'
-    ); 
-    const datestring=deliverydate.format(
-        'dddd, MMMM D'
-    );
+        const deliverydate=today.add(deliveryoption.deliverydays,'days'); 
+        const datestring=deliverydate.format(
+            'dddd, MMMM D'
+        );
 
     cartsummaryhtml+=`
     <div class="cart-item-container 
@@ -113,10 +112,12 @@ function deliveryoptionshtml(matchingproduct,cartItem){
         : `$${formatcurrency(deliveryoption.
             priceCents)} -`;
 
-            const ischecked=deliveryoption.id ===
-            Number(cartItem.deliveryoptionid);
-       html += `
-        <div class="delivery-option">
+        const ischecked=deliveryoption.id ===
+        Number(cartItem.deliveryoptionid);
+        html += `
+        <div class="delivery-option js-delivery-option"
+            data-product-id="${matchingproduct.id}"
+            data-delivery-option-id="${deliveryoption.id}">
             <input type="radio"
             ${ischecked?'checked':''}
             class="delivery-option-input"
@@ -215,4 +216,17 @@ document.querySelectorAll('.js-update-link')
       updatecartquantity();
     });
   });
+
+  document.querySelectorAll('.js-delivery-option')
+    .forEach((element)=>{
+        element.addEventListener('click',()=>{
+            const {productId,deliveryoptionid}=element.dataset;
+            updateDeliveryOption(productId, deliveryoptionid)
+        });
+    });
+
+
+
+
+
   

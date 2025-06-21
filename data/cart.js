@@ -82,3 +82,14 @@ export function updateQuantity(productId, newQuantity) {
     savetostorage();
   }
 
+export function updateDeliveryOption(productId,deliveryoptionid){
+    let matchingitem;
+    cart.forEach((cartItem)=>{
+        if(productId===cartItem.productId){
+            matchingitem=cartItem;
+            }
+        });
+matchingitem.deliveryoptionid=deliveryoptionid;
+savetostorage();
+
+}
