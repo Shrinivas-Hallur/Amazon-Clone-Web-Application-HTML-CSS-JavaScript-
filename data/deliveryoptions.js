@@ -14,3 +14,15 @@ export const deliveryoptions=[{
     priceCents:999
 }
 ];
+
+export function getDeliveryOption(deliveryOptionId){
+        let deliveryoption;
+        deliveryoptions.forEach((option)=>{
+            // console.log("Comparing", option.id, "===", deliveryoptionid);
+
+            if (option.id===deliveryOptionId){
+                deliveryoption=option;
+            }
+        });
+        return deliveryoption || deliveryoptions[0];
+}
