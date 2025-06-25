@@ -15,14 +15,15 @@ import { products, getProduct} from '../../data/products.js';
 import {formatcurrency} from '../utils/money.js';
 import { savetostorage } from '../../data/cart.js';
 import {deliveryoptions, getDeliveryOption} from '../../data/deliveryoptions.js';
+import { renderPaymentSummary } from './paymentSummary.js';
 
 import dayjs from 'https://unpkg.com/supersimpledev@8.5.0/dayjs/esm/index.js';
 // const cart=getcart();
 
 
-const today=dayjs();
-const deliverydate=today.add(7,'days');
-console.log(deliverydate.format('dddd, MMMM D'));
+// const today=dayjs();
+// const deliverydate=today.add(7,'days');
+// console.log(deliverydate.format('dddd, MMMM D'));
 
 export function renderOrderSummary(){
     let cartsummaryhtml='';
@@ -154,6 +155,8 @@ export function renderOrderSummary(){
             container.remove();
 
             updatecartquantity();
+
+            renderPaymentSummary();
             // // console.log(productId);
             // // console.log(container);   
             // // console.log(productId);
@@ -232,6 +235,7 @@ export function renderOrderSummary(){
                 // console.log('productId:', productId, 'deliveryOptionId:', deliveryOptionId);
                 updateDeliveryOption(productId, Number(deliveryOptionId));
                 renderOrderSummary();
+                renderPaymentSummary();
             });
         });
 
