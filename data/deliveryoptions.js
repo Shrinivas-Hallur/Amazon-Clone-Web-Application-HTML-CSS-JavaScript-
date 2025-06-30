@@ -1,3 +1,6 @@
+import dayjs from 'https://unpkg.com/supersimpledev@8.5.0/dayjs/esm/index.js';
+
+
 export const deliveryoptions=[{
     id:1,
     deliverydays:7,
@@ -25,4 +28,31 @@ export function getDeliveryOption(deliveryOptionId){
             }
         });
         return deliveryoption || deliveryoptions[0];
+}
+
+function isweekend(date){
+    const dayOfWeek=date.format('dddd');
+    return dayOfWeek === 'Saturday' || dayOfWeek==='Sunday';
+}
+
+
+export function calculateDeliveryDate(deliveryoption){
+    // const today=dayjs();
+    //     // console.log('deliveryOptionId from cartItem:', cartItem.deliveryOptionId);
+    //     // console.log('Matching deliveryoption:', deliveryoption);
+    // const deliverydate=today.add(deliveryoption.deliverydays,'days'); 
+    // const datestring=deliverydate.format(
+    //             'dddd, MMMM D'
+    //         );
+    let remainingDays=deliveryoption.deliverydays;
+    let deliverydate=dayjs();
+
+    while(remainingDays>0){
+        deliverydate=deliverydate.add(1,'day');
+        if(!isweekend(deliverydate)){
+            remainingDays--;
+        }
+    }
+    const datestring=deliverydate.format('dddd, MMMM D');
+    return datestring;
 }

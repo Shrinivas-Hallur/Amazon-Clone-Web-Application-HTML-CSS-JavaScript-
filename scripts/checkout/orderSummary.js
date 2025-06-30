@@ -14,16 +14,35 @@ import { cart, removecart, calculateCartQuantity,
 import { products, getProduct} from '../../data/products.js';
 import {formatcurrency} from '../utils/money.js';
 import { savetostorage } from '../../data/cart.js';
-import {deliveryoptions, getDeliveryOption} from '../../data/deliveryoptions.js';
+import {deliveryoptions, getDeliveryOption, calculateDeliveryDate} from '../../data/deliveryoptions.js';
 import { renderPaymentSummary } from './paymentSummary.js';
+import { renderCheckoutHeader } from './checkoutHeader.js';
+// import isSatSun from './exercise.js';
 
 import dayjs from 'https://unpkg.com/supersimpledev@8.5.0/dayjs/esm/index.js';
 // const cart=getcart();
 
-
+//exercise
 // const today=dayjs();
-// const deliverydate=today.add(7,'days');
-// console.log(deliverydate.format('dddd, MMMM D'));
+// console.log(today);
+// const deliverydate=today.add(1,'Month');
+// console.log(deliverydate.format('MMMM, dddd'));
+// const before=today.subtract(1, 'Month');
+// console.log(before.format('MMMM, dddd'))
+// console.log(before.format('dddd'))
+
+// let date=dayjs();
+
+// console.log(date.format('dddd'));
+// console.log(isSatSun(date));
+// date=dayjs().add(2,'day');
+// console.log(date.format('dddd'))
+// console.log(isSatSun(date));
+// date=dayjs().add(3,'day');
+// console.log(date.format('dddd'))
+// console.log(isSatSun(date));
+
+
 
 export function renderOrderSummary(){
     let cartsummaryhtml='';
@@ -41,14 +60,15 @@ export function renderOrderSummary(){
 
         const deliveryoption=getDeliveryOption(deliveryOptionId);
       
-        const today=dayjs();
-            // console.log('deliveryOptionId from cartItem:', cartItem.deliveryOptionId);
-            // console.log('Matching deliveryoption:', deliveryoption);
+        // const today=dayjs();
+        //     // console.log('deliveryOptionId from cartItem:', cartItem.deliveryOptionId);
+        //     // console.log('Matching deliveryoption:', deliveryoption);
 
-            const deliverydate=today.add(deliveryoption.deliverydays,'days'); 
-            const datestring=deliverydate.format(
-                'dddd, MMMM D'
-            );
+        //     const deliverydate=today.add(deliveryoption.deliverydays,'days'); 
+        //     const datestring=deliverydate.format(
+        //         'dddd, MMMM D'
+        //     );
+        const datestring=calculateDeliveryDate(deliveryoption);
 
         cartsummaryhtml+=`
         <div class="cart-item-container 
@@ -150,12 +170,13 @@ export function renderOrderSummary(){
             //   console.log('delete');
             const productId=link.dataset.productId;
             removecart(productId);
-            const container=document.querySelector
-                (`.js-cart-item-container-${productId}`);
-            container.remove();
+            // const container=document.querySelector
+            //     (`.js-cart-item-container-${productId}`);
+            // container.remove();
 
-            updatecartquantity();
-
+            // updatecartquantity();
+            renderCheckoutHeader();
+            renderOrderSummary();
             renderPaymentSummary();
             // // console.log(productId);
             // // console.log(container);   
@@ -215,12 +236,12 @@ export function renderOrderSummary(){
         );
         container.classList.remove('is-editing-quantity');
     
-        const quantityLabel = document.querySelector(
-            `.js-quantity-label-${productId}`
-        );
-        quantityLabel.innerHTML = newQuantity;
+        // const quantityLabel = document.querySelector(
+        //     `.js-quantity-label-${productId}`
+        // );
+        // quantityLabel.innerHTML = newQuantity;
 
-        updatecartquantity();
+        // updatecartquantity();
         });
     });
 
@@ -241,7 +262,7 @@ export function renderOrderSummary(){
 
 }
 
-renderOrderSummary();
+// renderOrderSummary();
 
 
 
