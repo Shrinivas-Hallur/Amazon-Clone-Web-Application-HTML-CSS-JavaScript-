@@ -72,6 +72,7 @@ export function renderOrderSummary(){
 
         cartsummaryhtml+=`
         <div class="cart-item-container 
+            js-cart-item-container
             js-cart-item-container-${matchingproduct.id}">
             <div class="delivery-date">
                 Delivery date: ${datestring}
@@ -88,7 +89,8 @@ export function renderOrderSummary(){
                     <div class="product-price">
                         $${formatcurrency(matchingproduct.priceCents)}
                     </div>
-                    <div class="product-quantity">
+                    <div class="product-quantity 
+                        js-product-quantity-${matchingproduct.id}">
                         <span>
                         Quantity: <span class="quantity-label js-quantity-label-${matchingproduct.id}">${cartItem.quantity}</span>
                         </span>
@@ -102,7 +104,8 @@ export function renderOrderSummary(){
                             data-product-id="${matchingproduct.id}">
                             save
                         </span>
-                        <span class="delete-quantity-link link-primary js-delete-link"
+                        <span class="delete-quantity-link link-primary js-delete-link
+                            js-delete-link-${matchingproduct.id}"
                             data-product-id="${matchingproduct.id}">
                             Delete
                         </span>
