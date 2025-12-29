@@ -1,4 +1,4 @@
-// import { deliveryoptions } from "./deliveryoptions";
+import { validDeliveryOption } from "./deliveryoptions";
 
 export let cart;
 
@@ -95,7 +95,17 @@ export function updateDeliveryOption(productId,deliveryOptionId){
             matchingitem=cartItem;
             }
         });
+        
+  if (!matchingitem) {
+    return;
+  }
+
+   if (!validDeliveryOption(deliveryOptionId)) {
+       return;
+  }
 matchingitem.deliveryOptionId=deliveryOptionId;
 savetostorage();
 
 }
+
+

@@ -83,10 +83,10 @@ export function renderOrderSummary(){
                 src="${matchingproduct.image}">
 
                 <div class="cart-item-details">
-                    <div class="product-name">
+                    <div class="product-name js-product-name-${matchingproduct.id}">
                         ${matchingproduct.name}
                     </div>
-                    <div class="product-price">
+                    <div class="product-price js-product-price-${matchingproduct.id}">
                         $${formatcurrency(matchingproduct.priceCents)}
                     </div>
                     <div class="product-quantity 
@@ -143,12 +143,14 @@ export function renderOrderSummary(){
             const ischecked=deliveryoption.id ===
             cartItem.deliveryOptionId;
             html += `
-            <label class="delivery-option js-delivery-option"
+            <label class="delivery-option js-delivery-option
+            js-delivery-option-${matchingproduct.id}-${deliveryoption.id}"
                 data-product-id="${matchingproduct.id}"
                 data-delivery-option-id="${deliveryoption.id}">
                 <input type="radio"
                 ${ischecked?'checked':''}
-                class="delivery-option-input"
+                class="delivery-option-input
+                js-delivery-option-input-${matchingproduct.id}-${deliveryoption.id}"
                 name="delivery-option-${matchingproduct.id}">
                 <div>
                     <div class="delivery-option-date">

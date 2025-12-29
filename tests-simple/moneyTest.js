@@ -22,10 +22,17 @@ if(formatcurrency(2000.5)==='20.01'){
     console.log('failed');
 }
 
-console.log('')
+console.log('roundup to nearest cent')
 if(formatcurrency(2000.4)==='20.00'){
     console.log('paased')
 }else{
     console.log('failed');
+}
+
+console.log('negative value test')
+if(formatcurrency(-500)==='-5.00'){
+    console.log('passed')
+}else{
+    console.log('failed')
 }
 

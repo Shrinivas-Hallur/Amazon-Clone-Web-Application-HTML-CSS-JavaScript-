@@ -56,3 +56,15 @@ export function calculateDeliveryDate(deliveryoption){
     const datestring=deliverydate.format('dddd, MMMM D');
     return datestring;
 }
+
+export function validDeliveryOption(deliveryOptionId) {
+      let found = false;
+
+  deliveryOptions.forEach((option) => {
+    if (option.id === deliveryOptionId) {
+      found = true;
+    }
+  });
+
+  return found;
+}
