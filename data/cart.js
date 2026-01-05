@@ -1,4 +1,5 @@
-import { validDeliveryOption } from "./deliveryoptions";
+// import { validDeliveryOption } from "./deliveryoptions";
+import { validDeliveryOption } from "./deliveryoptions.js";
 
 export let cart;
 
@@ -105,7 +106,6 @@ export function updateDeliveryOption(productId,deliveryOptionId){
   }
 matchingitem.deliveryOptionId=deliveryOptionId;
 savetostorage();
-
 }
 
 
