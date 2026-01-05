@@ -4,22 +4,22 @@
 // import { loadFromStorage } from "./cart";
 
 class Cart{ //class
-    cartItems;
-    localStorageKey;
+    cartItems; //public
+    #localStorageKey; //private
 
     constructor(localStorageKey){
-        this.localStorageKey=localStorageKey;
-        this.localStorageKey=localStorageKey;
-        this.localStorageKey=localStorageKey;
+        this.#localStorageKey=localStorageKey;
+        this.#localStorageKey=localStorageKey;
+        this.#localStorageKey=localStorageKey;
 
-        this.loadFromStorage();
-        this.loadFromStorage();
-        this.loadFromStorage();
+        this.#loadFromStorage();
+        this.#loadFromStorage();
+        this.#loadFromStorage();
     }
 
 
-    loadFromStorage(){
-        this.cartItems=JSON.parse(localStorage.getItem(this.localStorageKey));
+    #loadFromStorage(){
+        this.cartItems=JSON.parse(localStorage.getItem(this.#localStorageKey));
         if(!this.cartItems){
             this.cartItems= [
             {
@@ -38,7 +38,7 @@ class Cart{ //class
     }
 
     savetostorage(){
-        localStorage.setItem(this.localStorageKey,JSON.stringify(this.cartItems))
+        localStorage.setItem(this.#localStorageKey,JSON.stringify(this.cartItems))
     }
 
     addtocart(productId){
@@ -123,6 +123,10 @@ class Cart{ //class
 const cart=new Cart('cart-oop');
 const businessCart=new Cart('cart-buisness');
 const myOwnCart=new Cart('cart-myowncart');
+
+// cart.#localStorageKey='test';
+// cart.#loadFromStorage='test'
+
 
 // cart.localStorageKey='cart-oop';
 // businessCart.localStorageKey='cart-business';
