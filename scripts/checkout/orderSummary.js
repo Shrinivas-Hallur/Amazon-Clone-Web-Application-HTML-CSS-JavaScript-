@@ -87,7 +87,7 @@ export function renderOrderSummary(){
                         ${matchingproduct.name}
                     </div>
                     <div class="product-price js-product-price-${matchingproduct.id}">
-                        $${formatcurrency(matchingproduct.priceCents)}
+                        ${matchingproduct.getprice()}
                     </div>
                     <div class="product-quantity 
                         js-product-quantity-${matchingproduct.id}">
