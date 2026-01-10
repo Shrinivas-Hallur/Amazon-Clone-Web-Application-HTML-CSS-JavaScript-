@@ -9,11 +9,12 @@
 // import { cart } from '../cart.js';
 
 
-import { cart, removecart, calculateCartQuantity,
-    updateQuantity, updateDeliveryOption} from '../../data/cart.js';
+// import { cart, removecart, calculateCartQuantity,
+    // updateQuantity, updateDeliveryOption} from '../../data/cart.js';
+import {cart} from '../../data/cart-class.js'
 import { products, getProduct} from '../../data/products.js';
 import {formatcurrency} from '../utils/money.js';
-import { savetostorage } from '../../data/cart.js';
+// import { savetostorage } from '../../data/cart.js';
 import {deliveryoptions, getDeliveryOption, calculateDeliveryDate} from '../../data/deliveryoptions.js';
 import { renderPaymentSummary } from './paymentSummary.js';
 import { renderCheckoutHeader } from './checkoutHeader.js';
@@ -47,7 +48,8 @@ import dayjs from 'https://unpkg.com/supersimpledev@8.5.0/dayjs/esm/index.js';
 export function renderOrderSummary(){
     let cartsummaryhtml='';
 
-    cart.forEach((cartItem)=>{
+    // cart.forEach((cartItem)=>{
+        cart.cartItems.forEach((cartItem)=>{
         // cartItem.deliveryOptionId = Number(cartItem.deliveryOptionId); 
 
         const productId=cartItem.productId;
@@ -87,7 +89,7 @@ export function renderOrderSummary(){
                         ${matchingproduct.name}
                     </div>
                     <div class="product-price js-product-price-${matchingproduct.id}">
-                        ${matchingproduct.getprice()}
+                        ${matchingproduct.getPrice()}
                     </div>
                     <div class="product-quantity 
                         js-product-quantity-${matchingproduct.id}">
@@ -126,14 +128,15 @@ export function renderOrderSummary(){
     function deliveryoptionshtml(matchingproduct,cartItem){
         let html='';
         deliveryoptions.forEach((deliveryoption)=>{
-            const today=dayjs();
-            const deliverydate=today.add(
-                deliveryoption.deliverydays,
-                'days'
-            ); 
-            const datestring=deliverydate.format(
-                'dddd, MMMM D'
-            );
+            // const today=dayjs();
+            // const deliverydate=today.add(
+            //     deliveryoption.deliverydays,
+            //     'days'
+            // ); 
+            // const datestring=deliverydate.format(
+            //     'dddd, MMMM D'
+            // );
+            const datestring = calculateDeliveryDate(deliveryoption);
             const pricestring=deliveryoption.priceCents
             ===0
             ? 'FREE'
@@ -174,7 +177,8 @@ export function renderOrderSummary(){
         link.addEventListener('click',()=>{
             //   console.log('delete');
             const productId=link.dataset.productId;
-            removecart(productId);
+            // removecart(productId);
+            cart.removecart(productId);
             // const container=document.querySelector
             //     (`.js-cart-item-container-${productId}`);
             // container.remove();
@@ -195,7 +199,7 @@ export function renderOrderSummary(){
         // cart.forEach((cartItem)=>{
         //     cartQuantity+=cartItem.quantity;
         // });
-        const cartQuantity=calculateCartQuantity();
+        const cartQuantity=cart.calculateCartQuantity();
 
         document.querySelector('.js-return-to-home-link')
             .innerHTML=`${cartQuantity} items`;
@@ -234,7 +238,7 @@ export function renderOrderSummary(){
             return;
         }
 
-        updateQuantity(productId,newQuantity);
+        cart.updateQuantity(productId,newQuantity);
 
         const container = document.querySelector(
             `.js-cart-item-container-${productId}`
@@ -259,7 +263,8 @@ export function renderOrderSummary(){
                 const deliveryOptionId = element.dataset.deliveryOptionId;
 
                 // console.log('productId:', productId, 'deliveryOptionId:', deliveryOptionId);
-                updateDeliveryOption(productId, Number(deliveryOptionId));
+                // updateDeliveryOption(productId, Number(deliveryOptionId));
+                cart.updateDeliveryOption(productId,Number(deliveryOptionId));
                 renderOrderSummary();
                 renderPaymentSummary();
             });

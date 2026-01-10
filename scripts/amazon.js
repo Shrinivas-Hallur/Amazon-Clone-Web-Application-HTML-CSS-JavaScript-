@@ -1,7 +1,10 @@
 // console.log('hello')
-import {cart, addtocart, calculateCartQuantity} from '../data/cart.js';
+// import {cart, addtocart, calculateCartQuantity} from '../data/cart.js';
 import { products } from '../data/products.js';
 import { formatcurrency } from './utils/money.js';
+import {cart} from '../data/cart-class.js';
+
+cart.loadFromStorage();
 
 let productsHTML='';
 
@@ -19,14 +22,14 @@ products.forEach((product)=>{
 
             <div class="product-rating-container">
                 <img class="product-rating-stars"
-                src="${product.getStarUrl()}">
+                src="${product.getStarsUrl()}">
                 <div class="product-rating-count link-primary">
                 ${product.rating.count}
                 </div>
             </div>
 
             <div class="product-price">
-                ${product.getprice()}
+                ${product.getPrice()}
             </div>
 
             <div class="product-quantity-container">
@@ -69,11 +72,16 @@ document.querySelector('.js-products-grid')
 
 
 function updatecartquant(){
-    const cartQuantity=calculateCartQuantity();
-    document.querySelector('.js-cart-quantity')
-        .innerHTML=cartQuantity;
+    // const cartQuantity=calculateCartQuantity();
+    // document.querySelector('.js-cart-quantity')
+    //     .innerHTML=cartQuantity;
     // console.log(cartquant);
     // console.log(cart);
+    let cartQuantity=0;
+    cart.cartItems.forEach((cartItem)=>{
+        cartQuantity+=cartItem.quantity;
+    });
+    document.querySelector('.js-cart-quantity').innerHTML = cartQuantity> 0 ? cartQuantity : '';;
 }
 
 updatecartquant();
@@ -83,8 +91,18 @@ document.querySelectorAll('.js-add-cart')
         button.addEventListener('click',()=>{
             const productId=button.dataset.productId;
 
-            addtocart(productId);
-            
+            // addtocart(productId);
+            // cart.addToCart(productId);
+            // updatecartquant();
+
+            const productContainer = button.closest('.product-container');
+            const quantitySelect = productContainer.querySelector('select');
+            const quantity = Number(quantitySelect.value);
+
+            for (let i = 0; i < quantity; i++) {
+                cart.addToCart(productId);
+            }
+
             updatecartquant();
            
         });

@@ -60,7 +60,7 @@ export function calculateDeliveryDate(deliveryoption){
 export function validDeliveryOption(deliveryOptionId) {
       let found = false;
 
-  deliveryOptions.forEach((option) => {
+  deliveryoptions.forEach((option) => {
     if (option.id === deliveryOptionId) {
       found = true;
     }
