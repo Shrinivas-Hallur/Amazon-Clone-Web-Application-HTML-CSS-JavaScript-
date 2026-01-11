@@ -5,13 +5,66 @@ import { renderCheckoutHeader } from "./checkout/checkoutHeader.js";
 // import '../data/cart-oop.js'
 // import '../data/cart-class.js'
 import '../data/car.js';
+// import { loadCart } from "../data/cart.js";
+import { loadCart } from "../data/cart-class.js";
 import { loadProducts } from "../data/products.js";
 // import '../data/backend-practice.js'
 
-loadProducts(()=>{
+Promise.all([
+    new Promise((resolve)=>{
+        loadProducts(()=>{
+            resolve('value1');
+        });
+    }),
+    new Promise((resolve)=>{
+        loadProducts(()=>{
+            resolve();
+        });
+    })
+]).then((values)=>{
+    console.log(values);
     renderCheckoutHeader();
     renderOrderSummary();
     renderPaymentSummary();
 });
+
+// new Promise((resolve)=>{
+//     // console.log('promise');
+//     // console.log('start promise');
+//         loadProducts(()=>{
+//         // console.log('finished loading');
+//         resolve('value1');
+//     });
+// }).then((value)=>{
+//     console.log(value);
+//     // console.log('next-step');
+//     // renderCheckoutHeader();
+//     // renderOrderSummary();
+//     // renderPaymentSummary();
+//     return new Promise((resolve)=>{
+//         loadCart(()=>{
+//             resolve();
+//         });
+//     });
+// }).then(()=>{
+//     renderCheckoutHeader();
+//     renderOrderSummary();
+//     renderPaymentSummary();
+// });
+
+// loadProducts(()=>{
+//     loadCart(()=>{
+        // renderCheckoutHeader();
+        // renderOrderSummary();
+        // renderPaymentSummary();
+//     });
+
+// });
+
+// loadProducts(()=>{
+//         renderCheckoutHeader();
+//         renderOrderSummary();
+//         renderPaymentSummary();
+// });
 
 
