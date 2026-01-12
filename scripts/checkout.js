@@ -7,26 +7,36 @@ import { renderCheckoutHeader } from "./checkout/checkoutHeader.js";
 import '../data/car.js';
 // import { loadCart } from "../data/cart.js";
 import { loadCart } from "../data/cart-class.js";
-import { loadProducts } from "../data/products.js";
+import { laodProductsFetch } from "../data/products.js";
 // import '../data/backend-practice.js'
 
 Promise.all([
-    new Promise((resolve)=>{
-        loadProducts(()=>{
-            resolve('value1');
-        });
-    }),
-    new Promise((resolve)=>{
-        loadProducts(()=>{
-            resolve();
-        });
-    })
-]).then((values)=>{
-    console.log(values);
+    laodProductsFetch(),
+    new Promise(resolve => loadCart(resolve))
+]).then(() => {
     renderCheckoutHeader();
     renderOrderSummary();
     renderPaymentSummary();
 });
+
+// Promise.all([
+//     laodProductsFetch(),
+//     new Promise((resolve)=>{
+//         loadProducts(()=>{
+//             resolve('value1');
+//         });
+//     }),
+//     // new Promise((resolve)=>{
+//     //     loadProducts(()=>{
+//     //         resolve();
+//     //     });
+//     // })
+// ]).then((values)=>{
+//     console.log(values);
+//     renderCheckoutHeader();
+//     renderOrderSummary();
+//     renderPaymentSummary();
+// });
 
 // new Promise((resolve)=>{
 //     // console.log('promise');

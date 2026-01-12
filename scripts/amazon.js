@@ -1,10 +1,18 @@
 // console.log('hello')
 // import {cart, addtocart, calculateCartQuantity} from '../data/cart.js';
-import { products, loadProducts } from '../data/products.js';
+import { products, laodProductsFetch} from '../data/products.js';
 import { formatcurrency } from './utils/money.js';
 import {cart} from '../data/cart-class.js';
 
-loadProducts(renderProductsGrid);
+// loadProducts(renderProductsGrid);
+
+async function initAmazon() {
+    await laodProductsFetch();     // ✅ products loaded
+    cart.loadFromStorage();        // ✅ cart loaded
+    renderProductsGrid();          // ✅ render
+}
+
+initAmazon();
 
 function renderProductsGrid(){
     cart.loadFromStorage();
