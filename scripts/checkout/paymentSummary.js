@@ -1,5 +1,5 @@
 // import {cart} from '../../data/cart.js';
-import { cart } from '../../data/cart-class.js';
+import { cart ,resetCart} from '../../data/cart-class.js';
 import { getProduct, products } from '../../data/products.js';
 import { getDeliveryOption } from '../../data/deliveryoptions.js';
 import { formatcurrency } from '../utils/money.js';
@@ -105,6 +105,8 @@ export function renderPaymentSummary(){
             console.log('Unexpected error. Try again later');      
         }
         window.location.href='orders.html';
+         // Extra feature: make the cart empty after creating an order.
+      resetCart();
     });
 
 
