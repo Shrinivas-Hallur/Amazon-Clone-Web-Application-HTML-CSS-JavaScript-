@@ -155,9 +155,13 @@ export function laodProductsFetch(){
           return new Appliance(productDetails);
         }
         return new Product(productDetails);
-      });
+      })
+      // .catch((error)=>{
+      //   console.log('Unexpected error. Please try again later.');
+      // });
     });
 }
+
 
 
 // export function laodProductsFetch(){
@@ -190,22 +194,24 @@ export function laodProductsFetch(){
 
 //   xhr.addEventListener('load',()=>{
 //     // console. log(xhr.response);
-//     // products=JSON.parse(xhr.response).map((productDetails)=>{
-//     //   if(productDetails.type==='clothing'){
-//     //     return new Clothing(productDetails);
-//     //   }else if(productDetails.type==='appliance'){
-//     //      return new Appliance(productDetails);
-//     //   }
-//     //     return new Product(productDetails);
-//     // }); 
-//     // console.log('load products');
+//     products=JSON.parse(xhr.response).map((productDetails)=>{
+//       if(productDetails.type==='clothing'){
+//         return new Clothing(productDetails);
+//       }
+//         return new Product(productDetails);
+//     }); 
+//     console.log('load products');
 
-//     // fun();
+//     fun();
 //   });
+//   // xhr.addEventListener('error',(error)=>{
+//   //   console.log('Unexpected error. Please try again later.');
+    
+//   // });
 //   xhr.open('GET','https://supersimplebackend.dev/products');
 //   xhr.send();
 // }
-// loadProducts();
+
 
 // export const products = [
 //   {

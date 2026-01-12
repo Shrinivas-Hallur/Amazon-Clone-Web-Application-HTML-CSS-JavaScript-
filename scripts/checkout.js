@@ -11,14 +11,24 @@ import { laodProductsFetch } from "../data/products.js";
 // import '../data/backend-practice.js'
 
 async function loadPage() {
+    try{
+        // throw 'error1';
 
-    await laodProductsFetch();
+        await laodProductsFetch();
 
-    const value=await new Promise((resolve)=>{
-        loadCart(()=>{
-            resolve('value3');
+        const value=await new Promise((resolve,reject)=>{
+            // throw 'error2';
+
+            loadCart(()=>{
+                // reject('error3')
+                resolve('value3');
+            });
         });
-    });
+
+    }catch(error){
+        console.log('Unexpected error. Please try again later.');
+    }
+ 
     renderCheckoutHeader();
     renderOrderSummary();
     renderPaymentSummary();
