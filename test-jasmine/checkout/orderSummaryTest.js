@@ -2,7 +2,7 @@ import{renderOrderSummary} from '../../scripts/checkout/orderSummary.js';
 import { renderPaymentSummary } from '../../scripts/checkout/paymentSummary.js';
 // import { loadFromStorage,cart } from '../../data/cart.js';
 import { cart } from '../../data/cart-class.js';
-import { loadProducts, laodProductsFetch } from '../../data/products.js';
+import {laodProductsFetch } from '../../data/products.js';
 
 describe('test suite: renderOrderSummary',()=>{
     const productId1='e43638ce-6aa0-4b85-b27f-e1d07eb678c6';

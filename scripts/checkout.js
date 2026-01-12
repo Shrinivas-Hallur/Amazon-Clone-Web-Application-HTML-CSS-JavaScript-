@@ -10,14 +10,29 @@ import { loadCart } from "../data/cart-class.js";
 import { laodProductsFetch } from "../data/products.js";
 // import '../data/backend-practice.js'
 
-Promise.all([
-    laodProductsFetch(),
-    new Promise(resolve => loadCart(resolve))
-]).then(() => {
+async function loadPage() {
+
+    await laodProductsFetch();
+
+    const value=await new Promise((resolve)=>{
+        loadCart(()=>{
+            resolve('value3');
+        });
+    });
     renderCheckoutHeader();
     renderOrderSummary();
     renderPaymentSummary();
-});
+}
+loadPage();
+
+// Promise.all([
+//     laodProductsFetch(),
+//     new Promise(resolve => loadCart(resolve))
+// ]).then(() => {
+//     renderCheckoutHeader();
+//     renderOrderSummary();
+//     renderPaymentSummary();
+// });
 
 // Promise.all([
 //     laodProductsFetch(),
