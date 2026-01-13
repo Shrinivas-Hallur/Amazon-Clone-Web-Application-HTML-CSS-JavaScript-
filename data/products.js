@@ -141,7 +141,7 @@ export class Appliance extends Product{
 // product1.id='';
 // product1.image='';
 // console.log(product1);
-
+// dasbhjd
 export let products=[];
 
 export function laodProductsFetch(){
