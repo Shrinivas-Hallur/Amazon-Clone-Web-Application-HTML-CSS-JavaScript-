@@ -9,7 +9,7 @@ import '../data/car.js';
 import { loadCart , loadCartFetch} from "../data/cart-class.js";
 import { laodProductsFetch } from "../data/products.js";
 // import '../data/backend-practice.js'
-
+// import { addOrder } from "../data/orders.js";
 async function loadPage() {
     try{
         // throw 'error1';
@@ -38,6 +38,7 @@ async function loadPage() {
     renderPaymentSummary();
 }
 loadPage();
+
 
 // Promise.all([
 //     laodProductsFetch(),
